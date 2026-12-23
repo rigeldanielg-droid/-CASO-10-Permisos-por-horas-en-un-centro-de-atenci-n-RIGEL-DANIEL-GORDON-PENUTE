@@ -1,0 +1,10 @@
+:root { --primario: #0f5132; --borde: #cbd5e1; --fondo: #f8faf9; --texto: #1e293b; }
+body { font-family: system-ui, -apple-system, sans-serif; background: var(--fondo); color: var(--texto); margin: 0; padding: 24px; }
+main { max-width: 960px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 10px; border: 1px solid var(--borde); }
+h1, h2 { color: var(--primario); }
+.tabla-datos { width: 100%; border-collapse: collapse; margin: 16px 0; }
+.tabla-datos th, .tabla-datos td { border-bottom: 1px solid var(--borde); padding: 8px 10px; text-align: left; }
+.tabla-datos th { background: var(--primario); color: #fff; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.btn { background: var(--primario); color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+.alerta { background: #fef2f2; border-left: 4px solid #b91c1c; padding: 12px; color: #991b1b; }

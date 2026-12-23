@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 660" width="1100" height="660">
+  <defs>
+    <marker id="arrowDash" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9" fill="none" stroke="#1b5e43" stroke-width="1.6"/>
+    </marker>
+    <style>
+      text { font-family: 'DejaVu Sans', Arial, sans-serif; }
+      .title { font-size: 20px; font-weight: 700; fill: #0f3d2e; }
+      .sub { font-size: 13px; fill: #475569; }
+      .box-title { font-size: 14px; font-weight: 700; fill: #0f3d2e; }
+      .uc-id { font-size: 12px; font-weight: 700; fill: #1b5e43; }
+      .uc-name { font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+      .uc-sub { font-size: 11px; fill: #475569; }
+      .actor-lbl { font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+      .stereo { font-size: 11.5px; font-style: italic; fill: #1b5e43; font-weight: 600; }
+      .note-title { font-size: 12px; font-weight: 700; fill: #0f3d2e; }
+      .note-txt { font-size: 11.5px; fill: #334155; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1100" height="660" fill="#ffffff"/>
+  <text x="32" y="38" class="title">Diagrama de Casos de Uso — Permisos por Horas (Caso 10)</text>
+  <text x="32" y="58" class="sub">Autor: Rigel Daniel Gordon Puente · Sedes independientes: Centro y Sur · Control en servidor (rol, sede, autor, estado)</text>
+
+  <!-- System boundary -->
+  <rect x="230" y="80" width="836" height="450" rx="14" fill="#f8faf9" stroke="#1b5e43" stroke-width="2"/>
+  <text x="252" y="108" class="box-title">Sistema de Gestión de Permisos por Horas / Módulo de Atención</text>
+
+  <!-- Actors -->
+  <!-- Asesor -->
+  <g transform="translate(85, 155)">
+    <circle cx="0" cy="0" r="14" fill="#e6f4ee" stroke="#1b5e43" stroke-width="2"/>
+    <line x1="0" y1="14" x2="0" y2="50" stroke="#1b5e43" stroke-width="2"/>
+    <line x1="-22" y1="28" x2="22" y2="28" stroke="#1b5e43" stroke-width="2"/>
+    <line x1="0" y1="50" x2="-18" y2="76" stroke="#1b5e43" stroke-width="2"/>
+    <line x1="0" y1="50" x2="18" y2="76" stroke="#1b5e43" stroke-width="2"/>
+    <text x="0" y="98" text-anchor="middle" class="actor-lbl">Asesor</text>
+    <text x="0" y="114" text-anchor="middle" class="uc-sub">(su sede)</text>
+  </g>
+  <!-- Supervisor -->
+  <g transform="translate(85, 290)">
+    <circle cx="0" cy="0" r="14" fill="#e6f4ee" stroke="#1b5e43" stroke-width="2"/>
+    <line x1="0" y1="14" x2="0" y2="50" stroke="#1b5e43" stroke-width="2"/>
+    <line x1="-22" y1="28" x2="22" y2="28" stroke="#1b5e43" stroke-width="2"/>
+    <line x1="0" y1="50" x2="-18" y2="76" stroke="#1b5e43" stroke-width="2"/>
+    <line x1="0" y1="50" x2="18" y2="76" stroke="#1b5e43" stroke-width="2"/>
+    <text x="0" y="98" text-anchor="middle" class="actor-lbl">Supervisor</text>
+    <text x="0" y="114" text-anchor="middle" class="uc-sub">(su sede, no propias)</text>
+  </g>
+  <!-- Auditoria -->
+  <g transform="translate(85, 422)">
+    <circle cx="0" cy="0" r="14" fill="#e6f4ee" stroke="#1b5e43" stroke-width="2"/>
+    <line x1="0" y1="14" x2="0" y2="50" stroke="#1b5e43" stroke-width="2"/>
+    <line x1="-22" y1="28" x2="22" y2="28" stroke="#1b5e43" stroke-width="2"/>
+    <line x1="0" y1="50" x2="-18" y2="76" stroke="#1b5e43" stroke-width="2"/>
+    <line x1="0" y1="50" x2="18" y2="76" stroke="#1b5e43" stroke-width="2"/>
+    <text x="0" y="98" text-anchor="middle" class="actor-lbl">Auditoría</text>
+    <text x="0" y="114" text-anchor="middle" class="uc-sub">(solo consulta sede)</text>
+  </g>
+
+  <!-- Use cases -->
+  <!-- CU01 -->
+  <ellipse cx="440" cy="155" rx="145" ry="34" fill="#e6f4ee" stroke="#1b5e43" stroke-width="1.8"/>
+  <text x="440" y="150" text-anchor="middle" class="uc-id">CU01 · RF01</text>
+  <text x="440" y="168" text-anchor="middle" class="uc-name">Ver expediente de permiso</text>
+
+  <!-- CU02 -->
+  <ellipse cx="440" cy="240" rx="145" ry="34" fill="#e6f4ee" stroke="#1b5e43" stroke-width="1.8"/>
+  <text x="440" y="235" text-anchor="middle" class="uc-id">CU02 · RF02</text>
+  <text x="440" y="253" text-anchor="middle" class="uc-name">Enviar solicitud a revisión</text>
+
+  <!-- CU03 -->
+  <ellipse cx="440" cy="325" rx="145" ry="34" fill="#d1fae5" stroke="#0f5132" stroke-width="2.2"/>
+  <text x="440" y="319" text-anchor="middle" class="uc-id">CU03 · RF03</text>
+  <text x="440" y="337" text-anchor="middle" class="uc-name">Aprobar permiso (idempotente)</text>
+
+  <!-- CU04 -->
+  <ellipse cx="440" cy="408" rx="145" ry="34" fill="#e6f4ee" stroke="#1b5e43" stroke-width="1.8"/>
+  <text x="440" y="403" text-anchor="middle" class="uc-id">CU04 · RF04</text>
+  <text x="440" y="421" text-anchor="middle" class="uc-name">Devolver para corrección</text>
+
+  <!-- CU05 -->
+  <ellipse cx="440" cy="488" rx="145" ry="34" fill="#e6f4ee" stroke="#1b5e43" stroke-width="1.8"/>
+  <text x="440" y="483" text-anchor="middle" class="uc-id">CU05 · RF05</text>
+  <text x="440" y="501" text-anchor="middle" class="uc-name">Consultar resumen por sede</text>
+
+  <!-- CU06 -->
+  <ellipse cx="870" cy="325" rx="155" ry="42" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="870" y="315" text-anchor="middle" class="uc-id" style="fill:#92400e;">CU06 · Seguridad Servidor</text>
+  <text x="870" y="333" text-anchor="middle" class="uc-name">Verificar permisos y alcance</text>
+  <text x="870" y="349" text-anchor="middle" class="uc-sub">(rol, sede, autor != aprobador, estado)</text>
+
+  <!-- CU07 -->
+  <ellipse cx="870" cy="488" rx="145" ry="34" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8"/>
+  <text x="870" y="483" text-anchor="middle" class="uc-id" style="fill:#0369a1;">CU07 · RF05</text>
+  <text x="870" y="501" text-anchor="middle" class="uc-name">Exportar resumen CSV</text>
+
+  <!-- Associations -->
+  <line x1="115" y1="175" x2="295" y2="155" stroke="#334155" stroke-width="1.6"/>
+  <line x1="115" y1="190" x2="295" y2="240" stroke="#334155" stroke-width="1.6"/>
+  <line x1="115" y1="305" x2="295" y2="162" stroke="#334155" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <line x1="115" y1="315" x2="295" y2="325" stroke="#334155" stroke-width="1.6"/>
+  <line x1="115" y1="327" x2="295" y2="408" stroke="#334155" stroke-width="1.6"/>
+  <line x1="115" y1="452" x2="295" y2="488" stroke="#334155" stroke-width="1.6"/>
+  <line x1="115" y1="440" x2="295" y2="168" stroke="#334155" stroke-width="1.3" stroke-dasharray="3,2"/>
+
+  <!-- Include / Extend -->
+  <line x1="585" y1="244" x2="725" y2="305" stroke="#1b5e43" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrowDash)"/>
+  <text x="655" y="262" text-anchor="middle" class="stereo">&laquo;include&raquo;</text>
+
+  <line x1="585" y1="325" x2="713" y2="325" stroke="#1b5e43" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrowDash)"/>
+  <text x="649" y="317" text-anchor="middle" class="stereo">&laquo;include&raquo;</text>
+
+  <line x1="585" y1="404" x2="725" y2="345" stroke="#1b5e43" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrowDash)"/>
+  <text x="655" y="390" text-anchor="middle" class="stereo">&laquo;include&raquo;</text>
+
+  <line x1="725" y1="488" x2="587" y2="488" stroke="#0369a1" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrowDash)"/>
+  <text x="656" y="479" text-anchor="middle" class="stereo" style="fill:#0369a1;">&laquo;extend&raquo;</text>
+
+  <!-- Decisiones CU03 footer boxes -->
+  <rect x="32" y="550" width="505" height="86" rx="8" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
+  <text x="48" y="574" class="note-title">RAMA A (CU03): Una bolsa cubre el total</text>
+  <text x="48" y="594" class="note-txt">La bolsa vigente con vencimiento más próximo (y menor código) cubre el 100 %</text>
+  <text x="48" y="612" class="note-txt">de los minutos solicitados (ej. P02: 60 min de A; Variación 23/12: 90 min de B).</text>
+
+  <rect x="560" y="550" width="506" height="86" rx="8" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
+  <text x="576" y="574" class="note-title">RAMA B (CU03): Combinar bolsas en orden de vencimiento</text>
+  <text x="576" y="594" class="note-txt">Agota la bolsa más próxima a vencer y toma el resto de la siguiente vigente</text>
+  <text x="576" y="612" class="note-txt">(ej. P01: 90 min = 60 min de bolsa A + 30 min de bolsa B, sin redondeo).</text>
+</svg>

@@ -1,0 +1,48 @@
+sequenceDiagram
+    autonumber
+    participant Nav as Navegador
+    participant Ctrl as PermisoControlador
+    participant Svc as ServicioPermiso
+    participant Repo as RepositorioPDO
+    participant DB as MySQL (InnoDB)
+
+    Nav->>Ctrl: POST /permisos/{id}/aprobar (clave_envio, version)
+    Ctrl->>Svc: confirmar(cuentaSesion, permisoId, version, claveEnvio)
+    Svc->>Repo: obtenerPermiso(permisoId)
+    Repo->>DB: SELECT id, sede_id, solicitante_id, estado, version FROM permisos
+    DB-->>Svc: Ámbito actual del expediente
+
+    break rol != SUPERVISOR OR sede_id != cuenta.sedeId OR solicitante_id == cuenta.id
+        Svc-->>Nav: HTTP 403 Forbidden (sin cambios)
+    end
+
+    Svc->>Repo: iniciarTransaccion()
+    Repo->>DB: BEGIN + SELECT ... FROM permisos WHERE id=? FOR UPDATE
+    Repo->>DB: SELECT * FROM confirmaciones WHERE clave=? FOR UPDATE
+    DB-->>Svc: Versión vigente, clave previa (si existe) y bolsas vigentes FOR UPDATE
+
+    break clave existe AND misma cuenta, permiso y huella SHA-256
+        Repo->>DB: ROLLBACK (libera bloqueos)
+        Svc-->>Nav: HTTP 303 / Comprobante original (idempotente)
+    end
+
+    break clave reutilizada con distinta huella OR version != vigente OR estado != EN_REVISION OR cruce [ini,fin) OR saldo insuficiente
+        Repo->>DB: ROLLBACK
+        Svc-->>Nav: HTTP 409 Conflict (sin movimientos)
+    end
+
+    alt Rama A: primera bolsa vigente cubre minutos
+        Svc->>Repo: descontarBolsa(bolsa1, minutos) + registrarAplicacion()
+    else Rama B: combinar bolsas (vence ASC, codigo ASC)
+        Svc->>Repo: descontarBolsasEnOrden() + registrarAplicaciones()
+    end
+
+    Repo->>DB: UPDATE permisos SET estado='APROBADO', version=version+1 + INSERT confirmaciones + auditoria
+
+    alt Falla de escritura / error SQL (P06)
+        Repo->>DB: ROLLBACK (revierte bolsas, aplicaciones y clave)
+        Svc-->>Nav: HTTP 500 Error interno (sin cambios)
+    else Éxito
+        Repo->>DB: COMMIT
+        Svc-->>Nav: HTTP 303 See Other -> GET /permisos/{id}
+    end

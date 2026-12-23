@@ -1,0 +1,25 @@
+flowchart LR
+    Asesor([Asesor])
+    Supervisor([Supervisor])
+    Auditoria([Auditoría])
+    subgraph Sistema["Sistema de gestión / Permiso por horas (Centro y Sur)"]
+        CU01(("CU01\nVer expediente\n(filtro por sede)"))
+        CU02(("CU02\nEnviar solicitud\n(versionado)"))
+        CU03(("CU03\nAprobar permiso\n[Rama A: 1 bolsa /\nRama B: Combinar]"))
+        CU04(("CU04\nDevolver solicitud\n(exige motivo)"))
+        CU05(("CU05\nConsultar resumen\n(sede y fechas)"))
+        CU06(("CU06\nVerificar permisos\n(rol, sede, autor, estado)"))
+        CU07(("CU07\nExportar CSV\n(idénticos filtros)"))
+    end
+    Asesor --- CU01
+    Asesor --- CU02
+    Supervisor --- CU01
+    Supervisor --- CU03
+    Supervisor --- CU04
+    Supervisor --- CU05
+    Auditoria --- CU01
+    Auditoria --- CU05
+    CU02 -. "&laquo;include&raquo;" .-> CU06
+    CU03 -. "&laquo;include&raquo;" .-> CU06
+    CU04 -. "&laquo;include&raquo;" .-> CU06
+    CU07 -. "&laquo;extend&raquo;" .-> CU05

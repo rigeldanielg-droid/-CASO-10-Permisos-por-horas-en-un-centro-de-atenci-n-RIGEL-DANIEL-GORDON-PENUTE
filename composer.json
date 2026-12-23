@@ -1,0 +1,21 @@
+{
+    "name": "gordon-rigel/actividad06-caso10",
+    "description": "Caso 10: Permisos por horas en un centro de atención (PHP 8 + MySQL InnoDB + PDO + MySQLi)",
+    "type": "project",
+    "authors": [
+        {
+            "name": "Rigel Daniel Gordon Puente"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*",
+        "ext-mysqli": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Caso10\\": "src/"
+        }
+    }
+}

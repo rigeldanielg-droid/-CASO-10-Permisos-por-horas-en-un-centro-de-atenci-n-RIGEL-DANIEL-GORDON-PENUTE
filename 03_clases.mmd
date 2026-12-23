@@ -1,0 +1,88 @@
+classDiagram
+    class PermisoControlador {
+        +verExpediente(int id)
+        +enviar(array post)
+        +confirmar(array post)
+        +devolver(array post)
+    }
+    class ServicioPermiso {
+        +validarAlcance(Cuenta c, Permiso p, string accion)
+        +resolverRama(int minutos, array bolsas)
+        +confirmar(Cuenta c, int permisoId, int version, string clave)
+        +devolver(Cuenta c, int permisoId, int version, string motivo)
+    }
+    class RepositorioInterface {
+        <<interface>>
+        +bloquearPermiso(int id) Permiso
+        +buscarClave(string clave) Confirmacion
+        +obtenerBolsasVigentes(int asesorId, string fecha) array
+        +guardarAprobacion(...) void
+    }
+    class RepositorioPDO {
+        -PDO conexion
+        +bloquearPermiso(int id) Permiso
+        +buscarClave(string clave) Confirmacion
+        +guardarAprobacion(...) void
+    }
+    class Cuenta {
+        +int id
+        +string usuario
+        +Rol rol
+        +int sedeId
+    }
+    class Permiso {
+        +int id
+        +int sedeId
+        +int solicitanteId
+        +string fecha
+        +string horaInicio
+        +string horaFin
+        +int minutos
+        +int version
+        +EstadoPermiso estado
+    }
+    class Confirmacion {
+        +string clave  <<UNIQUE>>
+        +string huella
+        +int cuentaId
+        +int permisoId <<UNIQUE con version>>
+        +int versionAplicada
+        +string resultadoJson
+    }
+    class Aplicacion {
+        +int id
+        +int permisoId
+        +int bolsaId
+        +int minutos
+    }
+    class BolsaHoras {
+        +int id
+        +int cuentaId
+        +string codigo
+        +int saldoDisponible
+        +string fechaVencimiento
+    }
+    class Reporte {
+        <<abstract>>
+        #RepositorioPDO repo
+        +filtrar(int sedeId, string desde, string hasta) array
+        +renderizar(array filas)* string
+    }
+    class ReporteHTML {
+        +renderizar(array filas) string
+    }
+    class ReporteCSV {
+        +renderizar(array filas) string
+    }
+
+    PermisoControlador ..> ServicioPermiso
+    ServicioPermiso ..> RepositorioInterface
+    ServicioPermiso ..> Permiso
+    RepositorioPDO ..|> RepositorioInterface
+    Cuenta "1" --> "0..*" Permiso : solicita
+    Cuenta "1" --> "0..*" Confirmacion : ejecuta
+    Permiso "1" --> "0..1" Confirmacion : confirmadoPor
+    Permiso "1" --> "1..*" Aplicacion : descuenta
+    Aplicacion "0..*" --> "1" BolsaHoras : origen
+    Reporte <|-- ReporteHTML
+    Reporte <|-- ReporteCSV
